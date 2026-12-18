@@ -108,12 +108,23 @@
     .pill .fa-instagram { color: #ff6fae; }
     .pill .fa-youtube { color: #ff4646; }
 
-    .hero-shot { position: relative; justify-self: center; width: min(300px, 100%); }
-    .hero-shot img { border-radius: 30px; box-shadow: 0 30px 70px rgba(0, 0, 0, .5); transform: rotate(2deg); }
+    /* Telefon çerçevesinde gerçek ana ekran */
+    .hero-shot { position: relative; justify-self: center; display: grid; place-items: center; padding: 20px 46px; }
     .hero-shot::before {
-      content: ''; position: absolute; inset: 8% -8% -4% 8%; border-radius: 34px;
-      background: linear-gradient(160deg, var(--violet), var(--pink)); transform: rotate(-5deg); z-index: -1; opacity: .7;
+      content: ''; position: absolute; width: 78%; aspect-ratio: 1; border-radius: 50%;
+      background: radial-gradient(circle, rgba(232, 64, 160, .55), rgba(123, 47, 247, .25) 55%, transparent 72%);
+      filter: blur(30px); z-index: -1;
     }
+    .phone {
+      height: min(600px, 72vh); aspect-ratio: 540 / 1082; padding: 9px; border-radius: 42px;
+      background: #0d0a1a; box-shadow: 0 30px 70px rgba(0, 0, 0, .55), inset 0 0 0 2px rgba(255, 255, 255, .14);
+    }
+    .phone img { width: 100%; height: 100%; object-fit: cover; border-radius: 33px; }
+    .floaty { position: absolute; font-size: 2.6rem; line-height: 1; filter: drop-shadow(0 8px 12px rgba(0, 0, 0, .35)); animation: bob 4s ease-in-out infinite; }
+    .floaty.f1 { top: 12%; left: 0; }
+    .floaty.f2 { top: 46%; right: 0; animation-delay: -1.3s; }
+    .floaty.f3 { bottom: 10%; left: 4%; animation-delay: -2.6s; }
+    @keyframes bob { 50% { transform: translateY(-10px) rotate(-6deg); } }
 
     /* Bölümler */
     section { padding: 48px 0; }
@@ -198,7 +209,9 @@
       .app-id { justify-content: center; }
       .lead { margin-inline: auto; }
       .social-row { justify-content: center; }
-      .hero-shot { width: min(250px, 70%); }
+      .phone { height: min(460px, 58vh); border-radius: 34px; padding: 7px; }
+      .phone img { border-radius: 27px; }
+      .floaty { font-size: 2rem; }
       .play-btn { width: 100%; max-width: 360px; justify-content: center; }
       .sticky-play { display: flex; }
       footer { padding-bottom: 110px; }
@@ -208,7 +221,7 @@
       .games { grid-template-columns: 1fr; }
     }
     @media (prefers-reduced-motion: reduce) {
-      * { transition: none !important; scroll-behavior: auto !important; }
+      * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
     }
   </style>
 </head>
@@ -247,7 +260,10 @@
           </div>
         </div>
         <div class="hero-shot">
-          <img src="img/ekran01.webp" alt="Group Games ana sayfası" width="540" height="960">
+          <div class="phone"><img src="img/telefon.webp" alt="Group Games ana ekranı" width="540" height="1082"></div>
+          <span class="floaty f1" aria-hidden="true">🎭</span>
+          <span class="floaty f2" aria-hidden="true">🧛</span>
+          <span class="floaty f3" aria-hidden="true">🔥</span>
         </div>
       </section>
 
