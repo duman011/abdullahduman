@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Group Games — Parti Oyunları, Çift ve Kanka Testleri</title>
+  <meta name="description" content="Imposter, Vampir Köylü, Doğruluk Cesaret, Anlat Bakalım, Sessiz Sinema, İsim Şehir ve daha fazlası. Tek telefonla ya da online odalarda oyna. Google Play'de ücretsiz.">
+  <meta name="theme-color" content="#140b2e">
+  <link rel="icon" type="image/png" href="img/ikon.png">
+  <link rel="apple-touch-icon" href="img/ikon.png">
+  <link rel="canonical" href="https://duman011.github.io/abdullahduman/groupgames/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:title" content="Group Games — Ekibi topla, oyunu seç, başla!">
+  <meta property="og:description" content="Parti oyunları, online odalar, partner ve kanka testleri. Google Play'de ücretsiz.">
+  <meta property="og:url" content="https://duman011.github.io/abdullahduman/groupgames/">
+  <meta property="og:image" content="https://duman011.github.io/abdullahduman/groupgames/img/paylasim.jpg">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="500">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <style>
+    :root {
+      --bg: #140b2e;
+      --bg-2: #1d1240;
+      --card: rgba(255, 255, 255, 0.06);
+      --line: rgba(255, 255, 255, 0.10);
+      --text: #f4f1ff;
+      --muted: #b9b2d6;
+      --violet: #7b2ff7;
+      --pink: #e840a0;
+      --play: #00c853;
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Lato', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    .wrap { width: min(1080px, 100% - 40px); margin-inline: auto; }
+
+    /* Arka plan lekeleri */
+    .blobs { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+    .blobs span { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .55; }
+    .blobs span:nth-child(1) { width: 520px; height: 520px; background: var(--violet); top: -180px; left: -160px; }
+    .blobs span:nth-child(2) { width: 460px; height: 460px; background: var(--pink); top: 30vh; right: -200px; opacity: .35; }
+    .blobs span:nth-child(3) { width: 420px; height: 420px; background: #1478e6; bottom: -200px; left: 10%; opacity: .3; }
+
+    /* Üst çubuk */
+    .top { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; }
+    .top .back { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: .9rem; font-weight: 700; }
+    .top .back:hover { color: var(--text); }
+    .top .soc { display: flex; gap: 8px; }
+
+    .icon-btn {
+      width: 42px; height: 42px; border-radius: 14px; display: grid; place-items: center;
+      background: var(--card); border: 1px solid var(--line); font-size: 1.1rem; transition: .2s;
+    }
+    .icon-btn:hover { background: rgba(255,255,255,.14); transform: translateY(-2px); }
+
+    /* Giriş */
+    .hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; padding: 28px 0 56px; }
+    .app-id { display: flex; align-items: center; gap: 16px; margin-bottom: 22px; }
+    .app-id img { width: 76px; height: 76px; border-radius: 20px; box-shadow: 0 10px 30px rgba(123, 47, 247, .45); }
+    .app-id b { display: block; font-size: 1.5rem; font-weight: 900; line-height: 1.1; }
+    .app-id small { color: var(--muted); font-weight: 700; }
+    h1 { font-size: clamp(2.3rem, 6vw, 3.6rem); font-weight: 900; line-height: 1.05; letter-spacing: -.5px; }
+    h1 em {
+      font-style: normal;
+      background: linear-gradient(90deg, #ffd65a, #ff8ac8);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .lead { color: var(--muted); font-size: 1.12rem; margin: 18px 0 28px; max-width: 34ch; }
+
+    .play-btn {
+      display: inline-flex; align-items: center; gap: 14px;
+      padding: 14px 26px 14px 20px; border-radius: 18px;
+      background: linear-gradient(135deg, #00c853, #00a843);
+      color: #fff; box-shadow: 0 12px 30px rgba(0, 200, 83, .35);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .play-btn:hover { transform: translateY(-3px); box-shadow: 0 16px 36px rgba(0, 200, 83, .45); }
+    .play-btn i { font-size: 1.9rem; }
+    .play-btn span { display: flex; flex-direction: column; line-height: 1.15; }
+    .play-btn small { font-size: .78rem; font-weight: 700; opacity: .9; }
+    .play-btn b { font-size: 1.25rem; font-weight: 900; }
+    .note { color: var(--muted); font-size: .85rem; margin-top: 12px; }
+
+    .social-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 9px; padding: 10px 16px; border-radius: 999px;
+      background: var(--card); border: 1px solid var(--line); font-weight: 700; font-size: .92rem; transition: .2s;
+    }
+    .pill:hover { background: rgba(255,255,255,.13); transform: translateY(-2px); }
+    .pill .fa-instagram { color: #ff6fae; }
+    .pill .fa-youtube { color: #ff4646; }
+
+    .hero-shot { position: relative; justify-self: center; width: min(300px, 100%); }
+    .hero-shot img { border-radius: 30px; box-shadow: 0 30px 70px rgba(0, 0, 0, .5); transform: rotate(2deg); }
+    .hero-shot::before {
+      content: ''; position: absolute; inset: 8% -8% -4% 8%; border-radius: 34px;
+      background: linear-gradient(160deg, var(--violet), var(--pink)); transform: rotate(-5deg); z-index: -1; opacity: .7;
+    }
+
+    /* Bölümler */
+    section { padding: 48px 0; }
+    .sec-head { margin-bottom: 26px; }
+    .sec-head .kicker { color: #ffd65a; font-weight: 900; font-size: .85rem; letter-spacing: 1.5px; text-transform: uppercase; }
+    .sec-head h2 { font-size: clamp(1.7rem, 4vw, 2.3rem); font-weight: 900; line-height: 1.15; margin-top: 4px; }
+    .sec-head p { color: var(--muted); margin-top: 8px; max-width: 60ch; }
+
+    /* Ekran görüntüleri: yatay kaydırma */
+    .shots {
+      display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory;
+      padding: 6px 20px 18px; margin: 0 -20px; scrollbar-width: thin;
+    }
+    .shots img {
+      flex: 0 0 auto; width: 220px; height: auto; aspect-ratio: 9 / 16; border-radius: 20px;
+      scroll-snap-align: start; box-shadow: 0 14px 34px rgba(0,0,0,.4); cursor: zoom-in;
+    }
+
+    /* Oyunlar */
+    .games { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .game {
+      position: relative; padding: 20px 18px; border-radius: var(--radius); overflow: hidden;
+      background: linear-gradient(150deg, var(--c1), var(--c2));
+      box-shadow: 0 12px 28px rgba(0,0,0,.25);
+    }
+    .game .em { font-size: 2.3rem; line-height: 1; }
+    .game h3 { font-size: 1.12rem; font-weight: 900; margin: 12px 0 4px; }
+    .game p { font-size: .9rem; opacity: .92; line-height: 1.4; }
+    .game .tag {
+      position: absolute; top: 14px; right: 14px; font-size: .7rem; font-weight: 900;
+      padding: 3px 9px; border-radius: 999px; background: rgba(0,0,0,.25);
+    }
+
+    /* Özellik kartları */
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .feat { padding: 24px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); }
+    .feat .em { font-size: 2rem; }
+    .feat h3 { font-size: 1.2rem; font-weight: 900; margin: 10px 0 10px; }
+    .feat ul { list-style: none; display: grid; gap: 8px; }
+    .feat li { color: var(--muted); font-size: .95rem; padding-left: 22px; position: relative; }
+    .feat li::before { content: '✓'; position: absolute; left: 0; color: #6ee7b7; font-weight: 900; }
+
+    /* Kapanış */
+    .cta {
+      text-align: center; padding: 44px 24px; border-radius: 30px; margin: 20px 0 10px;
+      background: linear-gradient(135deg, var(--violet), var(--pink));
+      box-shadow: 0 20px 50px rgba(123, 47, 247, .35);
+    }
+    .cta h2 { font-size: clamp(1.7rem, 4.5vw, 2.4rem); font-weight: 900; line-height: 1.15; }
+    .cta p { opacity: .92; margin: 10px 0 24px; }
+    .cta .social-row { justify-content: center; }
+    .cta .pill { background: rgba(255,255,255,.16); border-color: rgba(255,255,255,.25); }
+    .cta .pill i { color: #fff !important; }
+
+    footer { padding: 34px 0 44px; color: var(--muted); font-size: .88rem; text-align: center; }
+    footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px; margin-bottom: 12px; }
+    footer a:hover { color: var(--text); }
+
+    /* Büyük görsel */
+    .lightbox {
+      position: fixed; inset: 0; background: rgba(8, 4, 20, .92); display: none;
+      align-items: center; justify-content: center; z-index: 10; padding: 20px; cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-height: 92vh; width: auto; border-radius: 22px; }
+
+    /* Mobil düğme: aşağı kaydırınca altta sabit */
+    .sticky-play {
+      position: fixed; left: 16px; right: 16px; bottom: calc(14px + env(safe-area-inset-bottom));
+      display: none; justify-content: center; z-index: 5;
+      transform: translateY(140%); transition: transform .3s ease;
+    }
+    .sticky-play.show { transform: none; }
+    .sticky-play .play-btn { width: 100%; justify-content: center; }
+
+    @media (max-width: 900px) {
+      .games { grid-template-columns: repeat(2, 1fr); }
+      .features { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+      .hero { grid-template-columns: 1fr; text-align: center; padding-top: 10px; }
+      .app-id { justify-content: center; }
+      .lead { margin-inline: auto; }
+      .social-row { justify-content: center; }
+      .hero-shot { width: min(250px, 70%); }
+      .play-btn { width: 100%; max-width: 360px; justify-content: center; }
+      .sticky-play { display: flex; }
+      footer { padding-bottom: 110px; }
+      .shots img { width: 180px; }
+    }
+    @media (max-width: 380px) {
+      .games { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="blobs" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <div class="wrap">
+    <header class="top">
+      <a href="../" class="back"><i class="fa-solid fa-arrow-left"></i> Abdullah Duman</a>
+      <div class="soc">
+        <a class="icon-btn" href="https://www.instagram.com/group.games.party/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a class="icon-btn" href="https://youtube.com/@groubgames" target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+      </div>
+    </header>
+
+    <main>
+      <!-- Giriş -->
+      <section class="hero">
+        <div>
+          <div class="app-id">
+            <img src="img/ikon.png" alt="Group Games simgesi" width="76" height="76">
+            <div><b>Group Games</b><small>Parti oyunları · Çiftler · Kankalar</small></div>
+          </div>
+          <h1>Ekibi topla,<br><em>oyunu seç, başla!</em></h1>
+          <p class="lead">Arkadaşlarınla, ailenle ya da partnerinle; aynı odada da olsanız, uzakta da olsanız oynayacak bir şey var.</p>
+
+          <a class="play-btn js-play" href="https://play.google.com/store/apps/details?id=com.abdullah.groupgame" target="_blank" rel="noopener">
+            <i class="fab fa-google-play"></i>
+            <span><small>Ücretsiz indir</small><b>Google Play</b></span>
+          </a>
+          <p class="note">Android için · Hesap açmadan oynanabilir</p>
+
+          <div class="social-row">
+            <a class="pill" href="https://www.instagram.com/group.games.party/" target="_blank" rel="noopener"><i class="fab fa-instagram"></i> @group.games.party</a>
+            <a class="pill" href="https://youtube.com/@groubgames" target="_blank" rel="noopener"><i class="fab fa-youtube"></i> YouTube</a>
+          </div>
+        </div>
+        <div class="hero-shot">
+          <img src="img/ekran01.webp" alt="Group Games ana sayfası" width="540" height="960">
+        </div>
+      </section>
+
+      <!-- Ekran görüntüleri -->
+      <section id="ekranlar">
+        <div class="sec-head">
+          <span class="kicker">Ekranlar</span>
+          <h2>İçeriden bir bakış</h2>
+        </div>
+        <div class="shots" id="shots">
+          <img src="img/ekran01.webp" alt="Tek telefon, sonsuz eğlence" loading="lazy" width="540" height="960">
+          <img src="img/ekran02.webp" alt="Imposter ve Vampir Köylü" loading="lazy" width="540" height="960">
+          <img src="img/ekran03.webp" alt="Anlat Bakalım ve Sessiz Sinema" loading="lazy" width="540" height="960">
+          <img src="img/ekran04.webp" alt="Doğruluk Cesaret ve Galaksi Avcısı" loading="lazy" width="540" height="960">
+          <img src="img/ekran05.webp" alt="Online odalar" loading="lazy" width="540" height="960">
+          <img src="img/ekran06.webp" alt="Çiftler için" loading="lazy" width="540" height="960">
+          <img src="img/ekran07.webp" alt="Kankalar için" loading="lazy" width="540" height="960">
+          <img src="img/ekran08.webp" alt="Konum paylaşımı ve özel günler" loading="lazy" width="540" height="960">
+        </div>
+      </section>
+
+      <!-- Oyunlar -->
+      <section id="oyunlar">
+        <div class="sec-head">
+          <span class="kicker">Oyunlar</span>
+          <h2>Tek telefonla parti oyunları</h2>
+          <p>Oyuncuları bir kez ekle, telefonu elden ele dolaştır. İnternet gerekmez.</p>
+        </div>
+        <div class="games">
+          <div class="game" style="--c1:#7b2ff7;--c2:#c22be0"><div class="em">🎭</div><h3>Imposter</h3><p>Herkes aynı kelimeyi görür… biri hariç!</p></div>
+          <div class="game" style="--c1:#4a1280;--c2:#1a237e"><div class="em">🧛</div><h3>Vampir Köylü</h3><p>Anlatıcıya gerek yok, gece telefon sırayla dolaşır.</p></div>
+          <div class="game" style="--c1:#ff6d00;--c2:#e0183f"><div class="em">🔥</div><h3>Doğruluk Cesaret</h3><p>Şişeyi çevir, kurbanı seç.</p></div>
+          <div class="game" style="--c1:#00a892;--c2:#00687a"><div class="em">📝</div><h3>Anlat Bakalım</h3><p>Kelimeyi söylemeden anlat, süre bitmeden bildir.</p></div>
+          <div class="game" style="--c1:#f7a400;--c2:#e85a00"><div class="em">🎬</div><h3>Sessiz Sinema</h3><p>Konuşmak yasak, sadece canlandır!</p></div>
+          <div class="game" style="--c1:#00a848;--c2:#d81b45"><div class="em">👍</div><h3>OK mu NOK mu?</h3><p>Sence kabul edilebilir mi? Kaydır ve oyla.</p></div>
+          <div class="game" style="--c1:#0091ea;--c2:#6200ea"><span class="tag">ONLINE</span><div class="em">🏙️</div><h3>İsim Şehir</h3><p>Harfi seç, kategorileri en hızlı sen doldur.</p></div>
+          <div class="game" style="--c1:#3a1c9c;--c2:#0b1440"><div class="em">🚀</div><h3>Galaksi Avcısı</h3><p>Tek kişilik uzay aksiyonu.</p></div>
+        </div>
+      </section>
+
+      <!-- Özellikler -->
+      <section id="ozellikler">
+        <div class="sec-head">
+          <span class="kicker">Daha fazlası</span>
+          <h2>Sadece oyun değil</h2>
+        </div>
+        <div class="features">
+          <div class="feat">
+            <div class="em">🌐</div>
+            <h3>Online odalar</h3>
+            <ul>
+              <li>Herkes kendi telefonundan katılır</li>
+              <li>Oda kur, kodu ya da QR'ı paylaş</li>
+              <li>Odada sesli sohbet</li>
+              <li>İsim Şehir, Imposter, Vampir Köylü ve daha fazlası</li>
+            </ul>
+          </div>
+          <div class="feat">
+            <div class="em">💞</div>
+            <h3>Çiftler için</h3>
+            <ul>
+              <li>"Partnerin hangisini seçerdi?" testi</li>
+              <li>Her gün yeni bir etkinlik fikri</li>
+              <li>Regl takibi, istersen partnerinle paylaş</li>
+              <li>Doğum günü ve yıldönümü hatırlatıcıları</li>
+            </ul>
+          </div>
+          <div class="feat">
+            <div class="em">🤜🤛</div>
+            <h3>Kankalar için</h3>
+            <ul>
+              <li>"Kankan seni ne kadar tanıyor?" testi</li>
+              <li>Kim daha çok? Gruba sor, herkes oylasın</li>
+              <li>Uyum testi ve kankalık sıralaması</li>
+              <li>İsteğe bağlı karşılıklı konum paylaşımı</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Kapanış -->
+      <section>
+        <div class="cta">
+          <h2>Bu akşam ne oynuyoruz? 🎉</h2>
+          <p>Group Games'i indir, ekibi topla!</p>
+          <a class="play-btn js-play" href="https://play.google.com/store/apps/details?id=com.abdullah.groupgame" target="_blank" rel="noopener">
+            <i class="fab fa-google-play"></i>
+            <span><small>Ücretsiz indir</small><b>Google Play</b></span>
+          </a>
+          <div class="social-row">
+            <a class="pill" href="https://www.instagram.com/group.games.party/" target="_blank" rel="noopener"><i class="fab fa-instagram"></i> Instagram</a>
+            <a class="pill" href="https://youtube.com/@groubgames" target="_blank" rel="noopener"><i class="fab fa-youtube"></i> YouTube</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <nav>
+        <a href="https://groubgame.vercel.app/" target="_blank" rel="noopener">Gizlilik Politikası</a>
+        <a href="https://groubgame.vercel.app/kosullar.html" target="_blank" rel="noopener">Kullanım Koşulları</a>
+        <a href="https://groubgame.vercel.app/kvkk.html" target="_blank" rel="noopener">KVKK Aydınlatma Metni</a>
+      </nav>
+      <p>Geliştirici: <a href="../"><b>Abdullah Duman</b></a></p>
+    </footer>
+  </div>
+
+  <div class="sticky-play" id="stickyPlay">
+    <a class="play-btn js-play" href="https://play.google.com/store/apps/details?id=com.abdullah.groupgame" target="_blank" rel="noopener">
+      <i class="fab fa-google-play"></i>
+      <span><small>Ücretsiz indir</small><b>Google Play</b></span>
+    </a>
+  </div>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-label="Büyük görsel"><img alt=""></div>
+
+  <script>
+    (function () {
+      var PKG = 'com.abdullah.groupgame';
+      var WEB = 'https://play.google.com/store/apps/details?id=' + PKG;
+
+      // Android'de (Instagram'ın kendi tarayıcısı dahil) Play Store uygulamasını
+      // doğrudan açar; açılamazsa Play Store web sayfasına düşer.
+      if (/android/i.test(navigator.userAgent)) {
+        var intent = 'intent://details?id=' + PKG +
+          '#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=' +
+          encodeURIComponent(WEB) + ';end';
+        document.querySelectorAll('.js-play').forEach(function (a) {
+          a.href = intent;
+          a.removeAttribute('target');
+        });
+      }
+
+      // Mobilde ilk düğme ekrandan çıkınca alttaki sabit düğme görünür.
+      var sticky = document.getElementById('stickyPlay');
+      // Kapanıştaki düğme görünürken gizlenir, iki düğme üst üste gelmez.
+      var first = document.querySelector('.hero .js-play');
+      var last = document.querySelector('.cta .js-play');
+      if ('IntersectionObserver' in window && sticky && first && last) {
+        var passed = false, ctaVisible = false;
+        var update = function () { sticky.classList.toggle('show', passed && !ctaVisible); };
+        new IntersectionObserver(function (e) {
+          passed = !e[0].isIntersecting && e[0].boundingClientRect.top < 0;
+          update();
+        }).observe(first);
+        new IntersectionObserver(function (e) {
+          ctaVisible = e[0].isIntersecting;
+          update();
+        }).observe(last);
+      }
+
+      // Ekran görüntüsüne dokununca büyüt.
+      var box = document.getElementById('lightbox');
+      var big = box.querySelector('img');
+      document.getElementById('shots').addEventListener('click', function (e) {
+        if (e.target.tagName !== 'IMG') return;
+        big.src = e.target.src;
+        big.alt = e.target.alt;
+        box.classList.add('open');
+      });
+      box.addEventListener('click', function () { box.classList.remove('open'); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') box.classList.remove('open');
+      });
+    })();
+  </script>
+</body>
+</html>
