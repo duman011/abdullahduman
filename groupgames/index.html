@@ -97,6 +97,11 @@
     .play-btn span { display: flex; flex-direction: column; line-height: 1.15; }
     .play-btn small { font-size: .78rem; font-weight: 700; opacity: .9; }
     .play-btn b { font-size: 1.25rem; font-weight: 900; }
+    .web-btn { background: linear-gradient(135deg, #7b2ff7, #c22be0); box-shadow: 0 12px 30px rgba(123, 47, 247, .4); }
+    .web-btn:hover { box-shadow: 0 16px 36px rgba(123, 47, 247, .5); }
+    .web-btn i { font-size: 1.7rem; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .cta .btn-row { justify-content: center; }
     .note { color: var(--muted); font-size: .85rem; margin-top: 12px; }
 
     .social-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
@@ -213,6 +218,7 @@
       .phone img { border-radius: 27px; }
       .floaty { font-size: 2rem; }
       .play-btn { width: 100%; max-width: 360px; justify-content: center; }
+      .btn-row { justify-content: center; }
       .sticky-play { display: flex; }
       footer { padding-bottom: 110px; }
       .shots img { width: 180px; }
@@ -248,11 +254,17 @@
           <h1>Ekibi topla,<br><em>oyunu seç, başla!</em></h1>
           <p class="lead">Arkadaşlarınla, ailenle ya da partnerinle; aynı odada da olsanız, uzakta da olsanız oynayacak bir şey var.</p>
 
+          <div class="btn-row">
           <a class="play-btn js-play" href="https://play.google.com/store/apps/details?id=com.abdullah.groupgame" target="_blank" rel="noopener">
             <i class="fab fa-google-play"></i>
             <span><small>Ücretsiz indir</small><b>Google Play</b></span>
           </a>
-          <p class="note">Android için · Hesap açmadan oynanabilir</p>
+          <a class="play-btn web-btn js-web" href="https://groupgamesparty.netlify.app" target="_blank" rel="noopener">
+            <i class="fa-solid fa-globe"></i>
+            <span><small>İndirmeden</small><b>Tarayıcıda oyna</b></span>
+          </a>
+          </div>
+          <p class="note">Android: Google Play · iPhone ve bilgisayar: tarayıcıdan oyna · Hesap açmadan oynanabilir</p>
 
           <div class="social-row">
             <a class="pill" href="https://www.instagram.com/group.games.party/" target="_blank" rel="noopener"><i class="fab fa-instagram"></i> @group.games.party</a>
@@ -315,7 +327,7 @@
             <div class="em">🌐</div>
             <h3>Online odalar</h3>
             <ul>
-              <li>Herkes kendi telefonundan katılır</li>
+              <li>Herkes kendi cihazından katılır: Android, iPhone ya da bilgisayar</li>
               <li>Oda kur, kodu ya da QR'ı paylaş</li>
               <li>Odada sesli sohbet</li>
               <li>İsim Şehir, Imposter, Vampir Köylü ve daha fazlası</li>
@@ -348,11 +360,17 @@
       <section>
         <div class="cta">
           <h2>Bu akşam ne oynuyoruz? 🎉</h2>
-          <p>Group Games'i indir, ekibi topla!</p>
+          <p>Group Games'i indir ya da tarayıcıda aç, ekibi topla!</p>
+          <div class="btn-row">
           <a class="play-btn js-play" href="https://play.google.com/store/apps/details?id=com.abdullah.groupgame" target="_blank" rel="noopener">
             <i class="fab fa-google-play"></i>
             <span><small>Ücretsiz indir</small><b>Google Play</b></span>
           </a>
+          <a class="play-btn web-btn js-web" href="https://groupgamesparty.netlify.app" target="_blank" rel="noopener">
+            <i class="fa-solid fa-globe"></i>
+            <span><small>İndirmeden</small><b>Tarayıcıda oyna</b></span>
+          </a>
+          </div>
           <div class="social-row">
             <a class="pill" href="https://www.instagram.com/group.games.party/" target="_blank" rel="noopener"><i class="fab fa-instagram"></i> Instagram</a>
             <a class="pill" href="https://youtube.com/@groubgames" target="_blank" rel="noopener"><i class="fab fa-youtube"></i> YouTube</a>
@@ -372,7 +390,7 @@
   </div>
 
   <div class="sticky-play" id="stickyPlay">
-    <a class="play-btn js-play" href="https://play.google.com/store/apps/details?id=com.abdullah.groupgame" target="_blank" rel="noopener">
+    <a class="play-btn js-play" id="stickyBtn" href="https://play.google.com/store/apps/details?id=com.abdullah.groupgame" target="_blank" rel="noopener">
       <i class="fab fa-google-play"></i>
       <span><small>Ücretsiz indir</small><b>Google Play</b></span>
     </a>
@@ -384,10 +402,35 @@
     (function () {
       var PKG = 'com.abdullah.groupgame';
       var WEB = 'https://play.google.com/store/apps/details?id=' + PKG;
+      var APP = 'https://groupgamesparty.netlify.app';
+      var ua = navigator.userAgent;
+      var isAndroid = /android/i.test(ua);
+      // iPad yeni sürümlerde kendini Mac gibi tanıtır; dokunmatik ekranla ayırt edilir.
+      var isIOS = /iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+
+      // iPhone ve bilgisayarda Play yerine tarayıcı sürümü öne çıkar.
+      if (!isAndroid) {
+        document.querySelectorAll('.btn-row').forEach(function (row) {
+          var web = row.querySelector('.js-web');
+          if (web) row.insertBefore(web, row.firstChild);
+        });
+        var sb = document.getElementById('stickyBtn');
+        if (sb) {
+          sb.classList.remove('js-play');
+          sb.classList.add('web-btn');
+          sb.href = APP;
+          sb.innerHTML = '<i class="fa-solid fa-globe"></i><span><small>İndirmeden</small><b>Tarayıcıda oyna</b></span>';
+        }
+        if (isIOS) {
+          document.querySelectorAll('.js-web small').forEach(function (el) {
+            el.textContent = 'iPhone için';
+          });
+        }
+      }
 
       // Android'de (Instagram'ın kendi tarayıcısı dahil) Play Store uygulamasını
       // doğrudan açar; açılamazsa Play Store web sayfasına düşer.
-      if (/android/i.test(navigator.userAgent)) {
+      if (isAndroid) {
         var intent = 'intent://details?id=' + PKG +
           '#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=' +
           encodeURIComponent(WEB) + ';end';
@@ -400,8 +443,8 @@
       // Mobilde ilk düğme ekrandan çıkınca alttaki sabit düğme görünür.
       var sticky = document.getElementById('stickyPlay');
       // Kapanıştaki düğme görünürken gizlenir, iki düğme üst üste gelmez.
-      var first = document.querySelector('.hero .js-play');
-      var last = document.querySelector('.cta .js-play');
+      var first = document.querySelector('.hero .btn-row');
+      var last = document.querySelector('.cta .btn-row');
       if ('IntersectionObserver' in window && sticky && first && last) {
         var passed = false, ctaVisible = false;
         var update = function () { sticky.classList.toggle('show', passed && !ctaVisible); };
